@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADDU Gym - Finance Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f7fafc;
+            min-height: 100vh;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #2E318F 0%, #1a1d5c 100%);
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 4px 20px rgba(46, 49, 143, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-light {
+            background: white;
+            color: #2E318F;
+            font-weight: 600;
+        }
+
+        .btn-light:hover {
+            background: #3498DB;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2E318F 0%, #1a1d5c 100%);
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 14px rgba(46, 49, 143, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(46, 49, 143, 0.5);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #D4AF37 0%, #C9A13A 100%);
+            color: white;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-success:disabled {
+            background: #e8e8e8;
+            color: #aaa;
+            cursor: not-allowed;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            padding: 32px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            color: #1a202c;
+            font-weight: 700;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.3px;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #475569;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #ffffff;
+            color: #1a202c;
+        }
+
+        .form-group input::placeholder {
+            color: #a0aec0;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2E318F;
+            box-shadow: 0 0 0 4px rgba(46, 49, 143, 0.1);
+            background: #f8f9ff;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .success-message,
+        .error-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            display: none;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            display: none;
+        }
+
+        .members-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .member-item {
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+        }
+
+        .member-item:hover {
+            border-color: #2E318F;
+            box-shadow: 0 4px 12px rgba(46, 49, 143, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .member-item.paid {
+            background: linear-gradient(135deg, #f0f9f4 0%, #ecfdf5 100%);
+            border-color: #2E8B57;
+            box-shadow: 0 2px 8px rgba(46, 139, 87, 0.15);
+        }
+
+        .member-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .member-info h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .member-id {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .member-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .detail-item {
+            color: #666;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .member-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .status-badge {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .status-enrolled {
+            background: #2E8B57;
+            color: white;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #ffffff;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #2E318F;
+            box-shadow: 0 0 0 4px rgba(46, 49, 143, 0.1);
+            background: #f8f9ff;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .amount-display {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2E8B57;
+        }
+
+        .member-id {
+            font-size: 13px;
+            color: #2E318F;
+            font-weight: 700;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            color: #333333;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>ADDU Gym - Finance Dashboard</h1>
+        <div class="navbar-actions">
+            <a href="frontdesk.html" class="btn btn-light">Go to Frontdesk</a>
+            <button onclick="logout()" class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Add New Member Form -->
+        <div class="card">
+            <h2>➕ Add New Member</h2>
+            <div class="success-message" id="successMessage"></div>
+            <div class="error-message" id="errorMessage"></div>
+            
+            <form id="addMemberForm">
+                <div class="form-group">
+                    <label for="memberId">School ID</label>
+                    <input type="text" id="memberId" placeholder="e.g., 2021-12345" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberName">Full Name</label>
+                    <input type="text" id="memberName" placeholder="e.g., John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberCourse">Course</label>
+                    <input type="text" id="memberCourse" placeholder="e.g., BS Computer Science" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="memberEmail">Email</label>
+                        <input type="email" id="memberEmail" placeholder="member@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberPhone">Phone Number</label>
+                        <input type="tel" id="memberPhone" placeholder="09171234567" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="membershipType">Membership Type</label>
+                        <select id="membershipType" required onchange="updateAmount()">
+                            <option value="">Select Type</option>
+                            <option value="1 Day">1 Day</option>
+                            <option value="1 Month">1 Month</option>
+                            <option value="3 Months">3 Months</option>
+                            <option value="6 Months">6 Months</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₱)</label>
+                        <input type="number" id="amount" placeholder="0.00" required min="0" step="0.01" readonly style="background-color: #f5f5f5; cursor: not-allowed;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    Add Member
+                </button>
+            </form>
+        </div>
+
+        <!-- Members Payment List -->
+        <div class="card">
+            <h2>📋 Members Payment List</h2>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search members..." onkeyup="searchMembers()">
+            </div>
+
+            <div class="members-list" id="membersList">
+                <!-- Members will be loaded here -->
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div style="font-size: 60px;">💳</div>
+                <h3>No members yet</h3>
+                <p>Add a new member using the form on the left.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allMembers = [];
+
+        // Fixed amounts for different membership types
+        const suggestedAmounts = {
+            '1 Day': 150,
+            '1 Month': 1250,
+            '3 Months': 3000,
+            '6 Months': 5300
+        };
+
+        function updateAmount() {
+            const membershipType = document.getElementById('membershipType').value;
+            const amountInput = document.getElementById('amount');
+            
+            if (membershipType && suggestedAmounts[membershipType]) {
+                amountInput.value = suggestedAmounts[membershipType];
+            }
+        }
+
+        function loadMembers() {
+            const membersData = localStorage.getItem('gymMembers');
+            allMembers = membersData ? JSON.parse(membersData) : [];
+            displayMembers();
+        }
+
+        function displayMembers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let membersToDisplay = allMembers;
+
+            if (searchTerm) {
+                membersToDisplay = allMembers.filter(m => 
+                    m.name.toLowerCase().includes(searchTerm) ||
+                    m.email.toLowerCase().includes(searchTerm) ||
+                    m.id.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            const membersList = document.getElementById('membersList');
+            const emptyState = document.getElementById('emptyState');
+
+            if (membersToDisplay.length === 0) {
+                membersList.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            membersList.style.display = 'block';
+            emptyState.style.display = 'none';
+
+            membersList.innerHTML = membersToDisplay.map(member => {
+                const paidClass = member.isPaid ? 'paid' : '';
+
+                return `
+                    <div class="member-item ${paidClass}">
+                        <div class="member-header">
+                            <div class="member-info">
+                                <h3>${member.name}</h3>
+                                <div class="member-id">School ID: ${member.id}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="member-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Email:</span> ${member.email}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Phone:</span> ${member.phone}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Membership:</span> ${member.membershipType}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Amount:</span> 
+                                <span class="amount-display">₱${member.amount.toLocaleString()}</span>
+                            </div>
+                        </div>
+
+                        <div class="member-actions">
+                            <span class="status-badge status-enrolled">✓ Paid & Enrolled</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function searchMembers() {
+            displayMembers();
+        }
+
+        document.getElementById('addMemberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            console.log('Form submitted!');
+            
+            const newMember = {
+                id: document.getElementById('memberId').value.trim(),
+                name: document.getElementById('memberName').value.trim(),
+                course: document.getElementById('memberCourse').value.trim(),
+                email: document.getElementById('memberEmail').value.trim(),
+                phone: document.getElementById('memberPhone').value.trim(),
+                membershipType: document.getElementById('membershipType').value,
+                amount: parseFloat(document.getElementById('amount').value),
+                dateAdded: new Date().toISOString(),
+                isPaid: true,
+                datePaid: new Date().toISOString()
+            };
+
+            console.log('New member:', newMember);
+
+            allMembers.push(newMember);
+            localStorage.setItem('gymMembers', JSON.stringify(allMembers));
+            
+            console.log('All members:', allMembers);
+            
+            displayMembers();
+            this.reset();
+            showSuccessMessage(`${newMember.name} has been added and enrolled successfully!`);
+        });
+
+        function showSuccessMessage(message) {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.textContent = message;
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        function showErrorMessage(message) {
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.textContent = message;
+            errorMsg.style.display = 'block';
+            setTimeout(() => {
+                errorMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        function logout() {
+            window.location.href = 'index.html';
+        }
+
+        // Load members on page load
+        loadMembers();
+    </script>
+</body>
+</html>
+

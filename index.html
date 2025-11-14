@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADDU Gym - Login</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2E318F 0%, #1a1d5c 50%, #2E318F 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .login-container {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            max-width: 440px;
+            width: 100%;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #2E318F 0%, #1a1d5c 100%);
+            color: white;
+            padding: 48px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .login-header h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.5px;
+        }
+
+        .login-header p {
+            font-size: 14px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.2px;
+            font-weight: 400;
+        }
+
+        .login-body {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1a202c;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #ffffff;
+            color: #1a202c;
+            font-weight: 400;
+        }
+
+        .form-group input::placeholder {
+            color: #a0aec0;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2E318F;
+            box-shadow: 0 0 0 4px rgba(46, 49, 143, 0.1);
+            background: #f8f9ff;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2E318F 0%, #1a1d5c 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(46, 49, 143, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(46, 49, 143, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            border: 1px solid #fecaca;
+            font-weight: 500;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            border: 1px solid #a7f3d0;
+            font-weight: 500;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8ebff 100%);
+            border: 1px solid #c7d2fe;
+            padding: 20px;
+            margin-top: 24px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 10px;
+            color: #2E318F;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>ADDU Gym System</h1>
+            <p>Manage your gym operations efficiently</p>
+        </div>
+        <div class="login-body">
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+
+            <div class="info-box">
+                <strong>Login Credentials:</strong>
+                <div><strong>Frontdesk:</strong> frontdesk / frontdesk123</div>
+                <div><strong>Finance:</strong> finance / finance123</div>
+                <div style="margin-top: 10px; font-size: 12px; color: #666;">
+                    <em>Note: Students use their School ID for gym access</em>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize localStorage with empty data if not exists
+        if (!localStorage.getItem('gymMembers')) {
+            localStorage.setItem('gymMembers', JSON.stringify([]));
+        }
+
+        // Remove expired test members if they exist
+        function removeExpiredTestMembers() {
+            const members = JSON.parse(localStorage.getItem('gymMembers') || '[]');
+            const testMemberIds = ['2021-EXP01', '2021-EXP02', '2021-EXP03', '2021-EXP04', '2021-EXP05'];
+            
+            // Filter out expired test members
+            const filteredMembers = members.filter(m => !testMemberIds.includes(m.id));
+            
+            if (filteredMembers.length !== members.length) {
+                localStorage.setItem('gymMembers', JSON.stringify(filteredMembers));
+                console.log('Removed expired test members');
+                return members.length - filteredMembers.length;
+            }
+            return 0;
+        }
+        
+        // Remove expired test members on page load
+        removeExpiredTestMembers();
+
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+
+            // Simple authentication (frontend only)
+            if (username === 'frontdesk' && password === 'frontdesk123') {
+                successMessage.textContent = 'Login successful! Redirecting to Frontdesk...';
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = 'frontdesk.html';
+                }, 1000);
+            } else if (username === 'finance' && password === 'finance123') {
+                successMessage.textContent = 'Login successful! Redirecting to Finance...';
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = 'finance.html';
+                }, 1000);
+            } else {
+                errorMessage.textContent = 'Invalid username or password. Please try again.';
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
